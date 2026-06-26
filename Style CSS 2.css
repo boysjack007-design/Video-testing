@@ -1,0 +1,382 @@
+@charset "utf-8";
+
+/* ==========================================================================
+   1. GLOBAL RESET & AUTOMATIC VIEWPORT SCALING (NO MORE ZOOMING)
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    height: 100%;
+    /* Dynamically scales text based on browser window width so it never looks small */
+    font-size: clamp(18px, 1.2vw + 1rem, 26px);
+}
+
+body {
+    font-family: 'ADLaM Display', system-ui;
+    background-color: #F2E0A2;
+    text-align: center;
+    min-height: 100vh;
+    width: 100%;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    
+    /* Increased line spacing and base text size layout */
+    font-size: 1.2rem; 
+    line-height: 1.6;
+    padding: 3vw 4vw;
+}
+
+img, video, canvas {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+h1 {
+    color: #000080;
+    font-family: 'ADLaM Display', system-ui;
+    font-size: 3.8rem; 
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+h2 {
+    text-align: left;
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+}
+
+p {
+    max-width: 100%; 
+    width: 100%;
+    text-align: center;
+    margin: 0 auto 1.5rem auto;
+}
+
+/* ==========================================================================
+   2. FULL-WINDOW RESPONSIVE GRID SITE STRUCTURE
+   ========================================================================== */
+.grid-container {
+    width: 100%;
+    max-width: 100%; 
+    display: grid;
+    grid-template-areas:
+        "header header header"
+        "navbar navbar navbar"
+        "left main right"
+        "footer footer footer";
+    grid-template-columns: 300px 1fr 300px; 
+    gap: 2rem;
+    margin: 0 auto;
+}
+
+.header {
+    grid-area: header;
+    padding: 20px;
+    position: relative;
+    height: 200px; 
+    background-image: url("images/oakminstercountryside.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 12px;
+    width: 100%;
+}
+
+.header-text {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+}
+
+.logo {
+    float: left;
+    height: 100%;
+    margin-right: 20px;
+}
+
+.left { grid-area: left; text-align: left; }
+.main { grid-area: main; }
+.right { grid-area: right; text-align: left; }
+.footer { grid-area: footer; width: 100%; padding: 2rem; }
+
+/* ==========================================================================
+   3. UNIFIED FIXED ONE-ROW NAVBAR (NO SEPARATION)
+   ========================================================================== */
+.navbar, nav {
+    grid-area: navbar;
+    background-color: #333 !important;
+    border-radius: 10px;
+    width: 100% !important;        
+    max-width: 100% !important;    
+    overflow: hidden;
+    margin: 0 auto !important;     
+    padding: 0 !important;
+}
+
+/* Forces lists or flat links to sit on one single line */
+.navbar ul, nav ul, .navbar ol, nav ol {
+    list-style-type: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;        
+}
+
+.navbar li, nav ul li {
+    flex: 1 1 0 !important;        
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.navbar a, nav a {
+    display: block !important;     
+    color: #eeeeee !important;
+    padding: 20px 16px !important; 
+    text-decoration: none !important;
+    font-size: 1.25rem !important; 
+    text-align: center !important;
+    width: 100% !important;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.navbar a:hover, nav a:hover {
+    background-color: white !important;
+    color: black !important;
+}
+
+.navbar a.active, nav a.active {
+    background-color: #ff8811 !important;
+    color: white !important;
+    font-weight: bold !important;
+}
+
+/* ==========================================================================
+   4. TABLE CORRECTIVE STYLING (KEEPS IMAGES IN THEIR CORRECT PLACE)
+   ========================================================================== */
+table, table tr, table th, table td {
+    border: none !important;
+    outline: none !important;
+}
+
+table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed !important; 
+    margin: 2.5rem auto !important;
+}
+
+th, td {
+    text-align: left;
+    padding: 16px !important;            
+    vertical-align: middle !important; 
+    word-wrap: break-word !important;   
+    overflow-wrap: break-word !important;
+    word-break: break-all !important; 
+}
+
+/* Forces images nested inside table cells to remain anchored in their right place */
+table td img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    margin: 0 auto !important;
+}
+
+/* ==========================================================================
+   5. FIXED-DIMENSION MEDIA PLAYER COMPONENT
+   ========================================================================== */
+.player-card, player-card {
+    display: block;
+    width: 800px !important;      
+    max-width: 800px !important;  
+    background: #1a1a1a;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    position: relative; 
+    margin: 3rem auto;
+}
+
+.video-wrapper {
+    position: relative;
+    background: #000;
+    height: 450px;                
+    width: 100%;
+}
+
+#player {
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(8px);
+    z-index: 10;
+}
+
+.overlay-play i {
+    font-size: 36px;
+    color: #fff;
+    margin-left: 4px;
+}
+
+.overlay:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.control-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    background: linear-gradient(transparent, rgba(20, 20, 20, 0.95));
+    gap: 10px;
+    z-index: 20;
+}
+
+.btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 18px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn:hover { background: rgba(255, 255, 255, 0.1); }
+
+.time, .volume-container, .seek-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.time { gap: 5px; color: #fff; }
+.seek-container .slider { width: 100px; }
+.volume-container { padding-right: 20px; }
+
+.slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0.1) 0%);
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+}
+
+.control-select, .fullscreen-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.player-card:-webkit-full-screen { width: 100% !important; height: 100% !important; }
+.player-card:fullscreen { width: 100% !important; height: 100% !important; }
+
+/* --- RIGID BOTTOM ANCHOR BUTTON CONTAINER --- */
+.player-anchor-zone {
+    width: 100%;
+    background: #242424;
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #333;
+}
+
+.player-anchor-btn {
+    display: inline-block;
+    background-color: #ff8811;
+    color: white !important;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 14px 36px; 
+    border-radius: 6px;
+    font-size: 1.1rem;
+    transition: background 0.2s ease;
+}
+
+.player-anchor-btn:hover { background-color: #e07306; }
+
+/* ==========================================================================
+   6. MISCELLANEOUS UI OVERRIDES (WITH TEXT ENLARGER SUPPORT)
+   ========================================================================== */
+#myText { 
+    font-size: 0.9rem; 
+    transition: font-size 0.3s ease; /* Enables smooth animated zoom scale updates */
+    max-width: 600px; 
+    width: 100%; 
+    margin: 0 auto;
+}
+
+#zoomBtn { 
+    width: 60px; 
+    cursor: pointer; 
+}
+
+.exhibit-image { border: 1px solid #b8c6a8; border-radius: 10px; width: 250px; }
+
+.accordion { width: 100%; max-width: 650px; margin: 1.5rem auto; text-align: left; }
+.accordion-item { margin-bottom: 8px; width: 100%; }
+.accordion-header { background-color: #E6ADF0; padding: 14px 24px; cursor: pointer; font-weight: bold; color: white; list-style: none; }
+.accordion-header::-webkit-details-marker { display: none; }
+.accordion-header::after { content: ' ▾'; float: right; color: #E6ADF0; }
+details[open] > .accordion-header::after { content: ' ▴'; }
+.accordion-content { padding: 18px 24px; background-color: #E6ADF0; color: white; border-bottom-left-radius: 5px; border-bottom-right-radius: 5px; }
+.accordion-content .accordion { width: 100%; margin: 12px 0 0 0; max-width: 100%; }
+.accordion-content .accordion-header { background-color: #7A49A5; font-size: 1rem; border-left: 4px solid #E6ADF0; }
+@media screen and (max-width: 900px) {.grid-container {grid-template-areas:"header""navbar""main""left""right""footer";grid-template-columns: 1fr;}table, tbody, tr, td {display: block !important;width: 100% !important;box-sizing: border-box;}td div[style*="display: flex"] {flex-direction: column !important;flex-wrap: wrap !important;gap: 20px !important;}td div[style*="display: flex"] > div {width: 100% !important;max-width: 100% !important;}.navbar ul, nav ul {flex-direction: column !important;}.navbar a, nav a {display: block;width: 100%;text-align: center;border-bottom: 1px solid #444;padding: 16px;}.player-card, player-card {width: 100% !important;max-width: 100% !important;}.video-wrapper {height: 280px;}}
